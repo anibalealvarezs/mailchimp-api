@@ -123,6 +123,15 @@ class MarketingApiTest extends TestCase
         $this->assertIsArray($lists['lists']);
     }
 
+    public function testGetListsInfoCanOmitTheEcommerceFilter(): void
+    {
+        $mock = new MockHandler([new Response(200, [], json_encode(['lists' => [], 'total_items' => 0]))]);
+        $client = new MarketingApi(apiKey: 'key', serverPrefix: 'us1', guzzleClient: $this->createMockedGuzzleClient($mock));
+        $client->getListsInfo(hasEcommerceStore: null);
+        parse_str($mock->getLastRequest()->getUri()->getQuery(), $query);
+        self::assertArrayNotHasKey('has_ecommerce_store', $query);
+    }
+
     public function testGetAllListsInfo(): void
     {
         $mock = new MockHandler([

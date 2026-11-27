@@ -101,7 +101,7 @@ class MarketingApi extends BasicClient
     public function getListsInfo(
         int $count = 1000,
         int $offset = 0,
-        bool $hasEcommerceStore = false,
+        ?bool $hasEcommerceStore = false,
         bool $includeTotalContacts = true,
         string $sortField = "date_created",
         string $sortDir = "DESC",
@@ -109,11 +109,13 @@ class MarketingApi extends BasicClient
         $query = [
             "count" => $count,
             "offset" => $offset,
-            "has_ecommerce_store" => $hasEcommerceStore,
             "include_total_contacts" => $includeTotalContacts,
             "sort_field" => $sortField,
             "sort_dir" => $sortDir,
         ];
+        if ($hasEcommerceStore !== null) {
+            $query['has_ecommerce_store'] = $hasEcommerceStore;
+        }
         $response = $this->performRequest(
             method: "GET",
             endpoint: "lists",
